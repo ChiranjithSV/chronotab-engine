@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChronoTab Engine</title>
+<meta property="og:image" content="https://bolt.new/static/og_default.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+
+<header class="top">
+  <h1 class="brand"><span class="mark" aria-hidden="true"></span>ChronoTab<span class="thin">Engine</span></h1>
+  <p class="tagline">Branching history tree &middot; LRU tab memory &middot; time-travel audit log</p>
+  <span class="ver">v2.0</span>
+</header>
+
+<div class="app">
+  <!-- Browser -->
+  <section class="browser" aria-label="Browser window">
+    <div class="tabstrip-wrap">
+      <div class="tabstrip" id="tabstrip" role="tablist"></div>
+      <button class="newtab" id="btnNew" title="New tab" aria-label="New tab"></button>
+    </div>
+    <div class="ttbar" id="ttbar" hidden>
+      <span><b class="mono">TIME TRAVEL</b> <span id="ttmsg"></span></span>
+      <button class="btn primary" id="btnLive">Return to Live</button>
+    </div>
+    <div class="toolbar">
+      <button class="ib" id="btnBack" title="Back (Alt+Left)" aria-label="Back"></button>
+      <button class="ib" id="btnFwd" title="Forward (Alt+Right)" aria-label="Forward"></button>
+      <button class="ib" id="btnRefresh" title="Reload" aria-label="Reload"></button>
+      <div class="addr"><span class="sch">https://</span><input id="addr" placeholder="github.com/torvalds" autocomplete="off" spellcheck="false" aria-label="Address"></div>
+      <button class="btn primary" id="btnVisit">Visit Page</button>
+    </div>
+    <div class="bar2">
+      <div class="chips" id="chips"><span class="lbl">Quick visit</span></div>
+      <div class="acts">
+        <button class="btn" id="btnPin"></button>
+        <button class="btn" id="btnDup">Duplicate</button>
+        <button class="btn" id="btnClose"></button>
+        <button class="btn" id="btnReopen">Reopen Closed <kbd>Ctrl+Shift+T</kbd></button>
+      </div>
+    </div>
+    <div class="viewport" id="viewport"></div>
+  </section>
+
+  <!-- Engine internals -->
+  <aside class="side">
+    <div class="panel">
+      <div class="ph"><span>Self-consistency check</span><span id="checkCount"></span></div>
+      <div class="pb">
+        <div id="banner" class="status ok"></div>
+        <div class="checks" id="checks"></div>
+        <div class="errs" id="errs"></div>
+        <div class="btnrow">
+          <button class="btn danger" id="btnCorrupt">Simulate Corruption</button>
+          <button class="btn" id="btnRepair">Auto-Repair State</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Tab memory manager</span><span>LRU &middot; limit 3</span></div>
+      <div class="pb">
+        <div class="meter" id="meter"></div>
+        <table class="mem" id="mem"></table>
+        <p class="policy">Opening or waking a 4th tab discards the least-recently-used unpinned tab. Pinned tabs are never evicted.</p>
+        <div class="closedlist" id="closedlist"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>History inspector</span><span id="ptr"></span></div>
+      <div class="pb" id="inspector">
+        <div class="path" id="path"></div>
+        <div id="sibs"></div>
+        <div class="treewrap"><div id="tree"></div></div>
+        <div class="legend">
+          <span><i class="k-past"></i>past</span>
+          <span><i class="k-head"></i>HEAD</span>
+          <span><i class="k-fut"></i>forward</span>
+          <span><i class="k-off"></i>other branch</span>
+        </div>
+        <div id="noteBox"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Action audit log</span>
+        <span class="r"><button class="btn danger" id="btnReset">Reset Engine</button><button class="btn" id="btnDl">Download Audit Log (.json)</button></span>
+      </div>
+      <div class="log" id="log" role="list"></div>
+      <div class="loghint">Click any row to restore the full engine state at that step. Last 100 steps are kept.</div>
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="./engine.js"></script>
+</body>
+</html>
